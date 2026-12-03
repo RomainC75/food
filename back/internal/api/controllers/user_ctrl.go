@@ -2,6 +2,7 @@ package ctrl
 
 import (
 	"errors"
+	"fmt"
 	dto_idaccess_req "food/internal/api/http/dtos/id-access/req"
 	dto_idaccess_res "food/internal/api/http/dtos/id-access/res"
 	req_extractor "food/internal/api/http/req-extractor"
@@ -109,17 +110,22 @@ func (ictrl *IdAccessCtrl) Refresh(w http.ResponseWriter, r *http.Request) {
 }
 
 func (ictrl *IdAccessCtrl) WhoAmI(w http.ResponseWriter, r *http.Request) {
-	email := platform_http.GetEmailFromContext(r)
-
 	id, ok := platform_http.GetUserIdFromContext(r.Context())
 	if !ok {
 		http.Error(w, "could not parse token ()", http.StatusUnauthorized)
 		return
 	}
+	fmt.Println("----- whoami ")
+	found, err := ictrl.userSrv.FindById(r.Context(), id)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 
 	res := dto_idaccess_res.WhoAmIDto{
-		Id:    id,
-		Email: email,
+		Id:         found.UserID,
+		Email:      found.Email,
+		Workspaces: dto_idaccess_res.ToWorkspaceDto(found.Workspaces),
 	}
 
 	json_utils.JsonResponse(w, res, http.StatusOK)

@@ -5,7 +5,6 @@ import (
 	"errors"
 	idaccess_dom "food/internal/modules/id-access/domain"
 	shared_domain "food/internal/shared/domain"
-	"food/utils/displayer"
 
 	"github.com/google/uuid"
 )
@@ -25,12 +24,16 @@ type Credentials struct {
 type SignupCmd = Credentials
 type LoginCmd = Credentials
 
+type UserInfoRes struct {
+	UserID     uuid.UUID
+	Email      string
+	Workspaces []*idaccess_dom.Workspace
+}
+
 type LoginResult struct {
-	UserID       uuid.UUID
-	Email        string
+	UserInfoRes
 	AccessToken  string
 	RefreshToken string
-	Workspaces   []*idaccess_dom.Workspace
 }
 
 type UserSrv struct {
@@ -97,14 +100,33 @@ func (uSrv *UserSrv) LoginUser(ctx context.Context, cmd LoginCmd) (LoginResult, 
 		return LoginResult{}, errors.New(ErrGettingWorkspaces)
 	}
 
-	displayer.PrettyDisplay("tokens : ", generatedTokens)
 	return LoginResult{
-		UserID:       foundUser.Id(),
-		Email:        foundUser.Email(),
+		UserInfoRes: UserInfoRes{
+			UserID:     foundUser.Id(),
+			Email:      foundUser.Email(),
+			Workspaces: workspaces,
+		},
 		AccessToken:  generatedTokens.AccessToken,
 		RefreshToken: generatedTokens.RefreshToken,
-		Workspaces:   workspaces,
 	}, err
+}
+
+func (uSrv *UserSrv) FindById(ctx context.Context, id uuid.UUID) (UserInfoRes, error) {
+	foundUser, err := uSrv.users.FindById(ctx, id)
+	if err != nil {
+		return UserInfoRes{}, err
+	}
+
+	workspaces, err := uSrv.workspaces.GetWorkspaces(ctx, foundUser.Id())
+	if err != nil {
+		return UserInfoRes{}, err
+	}
+
+	return UserInfoRes{
+		UserID:     foundUser.Id(),
+		Email:      foundUser.Email(),
+		Workspaces: workspaces,
+	}, nil
 }
 
 func (uSrv *UserSrv) Verify(accessToken string) (idaccess_dom.VerifyInfo, error) {

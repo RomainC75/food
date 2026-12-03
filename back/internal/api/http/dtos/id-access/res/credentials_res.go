@@ -20,6 +20,7 @@ type RefreshTokenResDto struct {
 }
 
 type WhoAmIDto struct {
-	Id    uuid.UUID `json:"id"`
-	Email string    `json:"email"`
+	Id         uuid.UUID      `json:"id"`
+	Email      string         `json:"email"`
+	Workspaces []WorkspaceDTO `json:"workspaces"`
 }
