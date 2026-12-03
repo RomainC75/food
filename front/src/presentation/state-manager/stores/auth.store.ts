@@ -4,7 +4,6 @@ import {
   SignedUpUser,
   SigninUser,
   SignupUser,
-  Workspace,
 } from "@/modules/auth/domain/user";
 import { AuthSrv } from "@/modules/auth/app/authSrv";
 import { WorkspaceSrv } from "@/modules/auth/app/workspaceSrv";
@@ -12,13 +11,8 @@ import {
   InvalidCredentialsError,
   UserUnverifiedError,
 } from "@/modules/auth/domain/errors";
+import { Workspace } from "@/modules/auth/domain/workspace";
 
-/**
- * unknown          -> session not checked yet
- * checking         -> restoring the session from stored tokens
- * authenticated    -> connectedUser is set
- * unauthenticated  -> no session: login required
- */
 export type AuthStatus = "unknown" | "checking" | "authenticated" | "unauthenticated";
 export type LoginError = "invalid_credentials" | "unverified" | "unknown";
 
@@ -87,7 +81,6 @@ export const setAuthStore = (
       initializing = (async () => {
         try {
           const user = await authSrv.restoreSession();
-          // A login may have completed meanwhile: don't overwrite it
           if (get().status !== "checking") return;
           set(
             user
@@ -153,6 +146,7 @@ export const setAuthStore = (
     createWorkspace: async (name) => {
       set({ createWorkspacePending: true, createWorkspaceError: null });
       try {
+        console.log("--> auth store ", name)
         const workspace = await workspaceSrv.create(name);
         set((state) => ({
           createWorkspacePending: false,
@@ -172,7 +166,6 @@ export const setAuthStore = (
     },
   }));
 
-  // Session lost outside of a user action (refresh rejected, logout in another tab)
   authSrv.onSessionExpired(() =>
     store.setState({ status: "unauthenticated", connectedUser: null }),
   );

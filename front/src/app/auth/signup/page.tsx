@@ -1,5 +1,5 @@
 "use client"
-import SignupForm from "@/presentation/pages/auth/signup/SignupPage";
+import SignupForm from "@/presentation/pages/auth/signup/Signup.page";
 
 export default function SignupPage() {
   return (

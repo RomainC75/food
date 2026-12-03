@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
-import LoginComponent from "./LoginPage";
+import LoginComponent from "./Login.page";
 import Providers from "@/presentation/state-manager/providers";
 import {
   createTestDependencies,

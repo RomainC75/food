@@ -1,6 +1,7 @@
 "use client";
 import ProtectedRoutesComp from "@/presentation/components/auth/ProtectedRoutes";
 import MenuBar from "@/presentation/components/menuBar/MenuBar";
+import "./layout.scss"
 
 export default function MainLayout({
   children,
@@ -9,7 +10,7 @@ export default function MainLayout({
 }) {
   return (
     <ProtectedRoutesComp>
-      <div className="flex flex-col">
+      <div className="flex main-layout">
         <MenuBar />
         <main>{children}</main>
       </div>

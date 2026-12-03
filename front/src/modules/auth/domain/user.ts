@@ -1,3 +1,5 @@
+import { Workspace } from "./workspace";
+
 export type SignupUser = {
   firstName: string;
   lastName: string;
@@ -21,10 +23,7 @@ export type ConnectedUserInfo = {
   workspaces: Workspace[];
 };
 
-export type Workspace = {
-  id: string;
-  name: string;
-};
+
 
 export type AuthTokens = {
   accessToken: string;

@@ -8,19 +8,22 @@ import {
 } from "react";
 
 import { useStore } from "zustand";
-import { IngredientStoreApi, setIngredientStore } from "@/presentation/state-manager/stores/ingredient.store";
+import { RecipeStoreApi, setRecipeStore } from "@/presentation/state-manager/stores/recipe.store";
 import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
+import { OverviewSrv } from "@/modules/auth/app/overviewSrv";
 
-export const IngredientStoreContext = createContext<IngredientStoreApi | null>(null);
+export const IngredientStoreContext = createContext<RecipeStoreApi | null>(null);
 
 export function RecipeProvider({
   children,
   ingredientSrv,
+  overviewSrv
 }: {
   children: ReactNode;
   ingredientSrv: IngredientSrv;
+  overviewSrv: OverviewSrv;
 }) {
-  const [store] = useState(() => setIngredientStore(ingredientSrv));
+  const [store] = useState(() => setRecipeStore(ingredientSrv, overviewSrv));
   return (
     <IngredientStoreContext.Provider value={store}>
       {children}
@@ -29,7 +32,7 @@ export function RecipeProvider({
 }
 
 export function useRecipeStore<T>(
-  selector: (state: ReturnType<IngredientStoreApi["getState"]>) => T
+  selector: (state: ReturnType<RecipeStoreApi["getState"]>) => T
 ): T {
   const store = useContext(IngredientStoreContext);
 

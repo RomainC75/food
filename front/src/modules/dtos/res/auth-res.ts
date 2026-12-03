@@ -6,7 +6,6 @@ export type WorkspaceResDto = {
 export type WhoAmIResDto = {
   id: string;
   email: string;
-  // Not sent by the backend yet (WhoAmIDto only has id + email)
   workspaces?: WorkspaceResDto[];
 };
 

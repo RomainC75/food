@@ -1,29 +1,34 @@
 import { createStore } from "zustand/vanilla";
 import { Ingredient, NewIngredient } from "@/modules/recipe/domain/Ingredient";
 import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
-import { CreateIngredientForm } from "../../components/recipe/createIngredient/create-ingredient";
 import { Recipe } from "@/modules/recipe/domain/recipe";
+import { OverviewSrv } from "@/modules/auth/app/overviewSrv";
+import { Overview } from "@/modules/auth/domain/overviews";
+import { Workspace } from "@/modules/auth/domain/workspace";
+import { BaseUnit } from "@/modules/recipe/domain/baseUnit";
 
 export interface RecipeState {
   ingredients: Ingredient[];
   recipes: Recipe[];
   loading: boolean;
   error: string | null;
-  workspace: string | null;
+  overview: Overview | null;
 
   fetchIngredients: () => Promise<void>;
-  saveIngredient: (newIngredient: CreateIngredientForm) => Promise<void>
+  saveIngredient: ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => Promise<void>;
+  getOverview: (workspace: Workspace) => Promise<void>;
 }
 
-export const setIngredientStore = (
+export const setRecipeStore = (
   ingredientSrv: IngredientSrv,
+  overviewSrv: OverviewSrv,
 ) => {
   return createStore<RecipeState>()((set, get) => ({
     ingredients: [],
     recipes: [],
     loading: false,
     error: null,
-    workspace: null,
+    overview: null,
 
     fetchIngredients: async () => {
       set({
@@ -47,12 +52,11 @@ export const setIngredientStore = (
       }
     },
 
-    saveIngredient: async ({name, baseUnit}: CreateIngredientForm) => {
-      const { workspace } = get();
+    saveIngredient: async ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => {
       if(!workspace){
         return
       }
-      const newIngredient = new NewIngredient(name, baseUnit, workspace)
+      const newIngredient = new NewIngredient(name, baseUnit, workspace.id)
       set({
         loading: true,
         error: null,
@@ -74,7 +78,13 @@ export const setIngredientStore = (
         });
       }
     },
+    getOverview: async(workspace: Workspace) => {
+      const overview = await overviewSrv.get(workspace)
+      set({
+        overview,
+      })
+    },
   }));
 };
 
-export type IngredientStoreApi = ReturnType<typeof setIngredientStore>;
+export type RecipeStoreApi = ReturnType<typeof setRecipeStore>;

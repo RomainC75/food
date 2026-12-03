@@ -1,5 +1,5 @@
 "use client"
-import LoginComponent from "@/presentation/pages/auth/login/LoginPage";
+import LoginComponent from "@/presentation/pages/auth/login/Login.page";
 
 export default function LoginPage() {
   return (

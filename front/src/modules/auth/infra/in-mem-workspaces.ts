@@ -1,6 +1,6 @@
 import { Uuids } from "@/modules/shared/domain/uuid";
 import { Workspaces } from "../domain/workspaces";
-import { Workspace } from "../domain/user";
+import { NewWorkspace, Workspace } from "../domain/workspace";
 
 export class InMemWorkspaces implements Workspaces {
   created: Workspace[] = [];
@@ -8,9 +8,9 @@ export class InMemWorkspaces implements Workspaces {
 
   constructor(private uuidGen: Uuids) {}
 
-  async create(name: string): Promise<Workspace> {
+  async create(newWorkspace: NewWorkspace): Promise<Workspace> {
     if (this.isResponseError) throw new Error("Could not create the workspace");
-    const workspace = { id: this.uuidGen.now(), name };
+    const workspace = new Workspace(this.uuidGen.now(), newWorkspace.name);
     this.created.push(workspace);
     return workspace;
   }

@@ -1,6 +1,6 @@
 "use client";
 import ProtectedRoutesComp from "@/presentation/components/auth/ProtectedRoutes";
-import HomePage from "@/presentation/pages/home/HomePage";
+import HomePage from "@/presentation/pages/home/Home.page";
 
 export default function Home() {
   return (

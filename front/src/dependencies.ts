@@ -16,6 +16,9 @@ import { InMemIngredients } from "@/modules/recipe/infra/in-mem-ingredients";
 import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
 import { Ingredient } from "@/modules/recipe/domain/Ingredient";
 import { IngredientPlain } from "@/modules/recipe/init/ingredient.init";
+import { OverviewSrv } from "./modules/auth/app/overviewSrv";
+import { Overviews } from "./modules/auth/domain/overviews";
+import { HttpOverviews } from "./modules/auth/infra/http-overviews";
 
 export type Dependencies = {
   uuidGen: Uuids;
@@ -24,6 +27,8 @@ export type Dependencies = {
   workspaceSrv: WorkspaceSrv;
   ingredients: Ingredients;
   ingredientSrv: IngredientSrv;
+  overviews: Overviews;
+  overviewSrv: OverviewSrv;
 };
 
 export const createAppDependencies = (): Dependencies => {
@@ -42,6 +47,9 @@ export const createAppDependencies = (): Dependencies => {
   const authGateway = new HttpAuthGateway(http);
   const ingredients = new InMemIngredients(uuidGen, []);
 
+  const overviews = new HttpOverviews(http);
+  const overviewSrv = new OverviewSrv(overviews);
+
   return {
     uuidGen,
     authGateway,
@@ -49,10 +57,12 @@ export const createAppDependencies = (): Dependencies => {
     workspaceSrv: new WorkspaceSrv(new HttpWorkspaces(http)),
     ingredients,
     ingredientSrv: new IngredientSrv(ingredients),
+    overviews,
+    overviewSrv
   };
 };
 
-// ======== TEST =========================================
+// ======================  TEST  =========================
 // =======================================================
 
 export type TestDependenciesOptions = {
@@ -105,5 +115,6 @@ export const createTestDependencies = (
     workspaceSrv: new WorkspaceSrv(workspaces),
     ingredients,
     ingredientSrv: new IngredientSrv(ingredients),
+
   };
 };

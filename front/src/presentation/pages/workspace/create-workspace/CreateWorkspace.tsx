@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useShallow } from "zustand/shallow";
 import {
@@ -21,7 +21,7 @@ import { useAuthStore } from "@/presentation/state-manager/providers/authProvide
 import {
   WORKSPACE_NAME_MAX as NAME_MAX,
   WORKSPACE_NAME_MIN as NAME_MIN,
-} from "@/modules/auth/app/workspaceSrv";
+} from "@/modules/auth/domain/workspace";
 
 export default function CreateWorkspace() {
   const router = useRouter();
@@ -35,15 +35,17 @@ export default function CreateWorkspace() {
     })),
   );
 
-  const name = workspaceName.trim();
-  const isValid = name.length >= NAME_MIN && name.length <= NAME_MAX;
-  const showLengthError = touched && !isValid;
+  const isWorkspaceNameError =
+  workspaceName.length < NAME_MIN ||
+  workspaceName.length > NAME_MAX;
+
 
   const handleCreate = async () => {
     setTouched(true);
-    if (!isValid || loading) return;
+    // if (!isValid || loading) return;
+    console.log("- handle create : ", name)
+    const ok = await createWorkspace(workspaceName);
 
-    const ok = await createWorkspace(name);
     if (ok) router.push("/");
   };
 
@@ -122,11 +124,11 @@ export default function CreateWorkspace() {
                 setWorkspaceName(e.target.value);
               }}
               onBlur={() => setTouched(true)}
-              error={showLengthError}
+              error={isWorkspaceNameError}
               helperText={
-                showLengthError
+                isWorkspaceNameError
                   ? `Between ${NAME_MIN} and ${NAME_MAX} characters`
-                  : `${name.length}/${NAME_MAX}`
+                  : `${workspaceName.length}/${NAME_MAX}`
               }
               slotProps={{ htmlInput: { maxLength: NAME_MAX } }}
             />
@@ -143,7 +145,7 @@ export default function CreateWorkspace() {
             fullWidth
             variant="contained"
             size="large"
-            disabled={!isValid || loading}
+            // disabled={!isValid || loading}
             endIcon={
               loading ? (
                 <CircularProgress size={18} color="inherit" />

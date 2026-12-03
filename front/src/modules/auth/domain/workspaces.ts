@@ -1,5 +1,5 @@
-import { Workspace } from "./user";
+import { NewWorkspace, Workspace } from "./workspace";
 
 export interface Workspaces {
-  create(name: string): Promise<Workspace>;
+  create(newWorkspace: NewWorkspace): Promise<Workspace>;
 }
