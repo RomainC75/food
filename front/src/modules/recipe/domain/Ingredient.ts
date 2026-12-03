@@ -2,24 +2,17 @@ import { BaseUnit } from "./baseUnit";
 
 export class NewIngredient {
   constructor(
-    private name: string,
-    private baseUnit: BaseUnit, 
-    private workspaceId: string
+    public readonly name: string,
+    public readonly baseUnit: BaseUnit, 
+    public readonly workspaceId: string
   ) {}
   
-  get Name(): string{
-    return this.name;
+  setName(name: string): NewIngredient {
+    return new NewIngredient(name, this.baseUnit, this.workspaceId);
   }
 
-  get BaseUnit(): string{
-    return this.baseUnit;
-  }
-  setName(name: string): void {
-    this.name = name;
-  }
-
-  setBaseUnit(baseUnit: BaseUnit): void {
-    this.baseUnit = baseUnit;
+  setBaseUnit(baseUnit: BaseUnit): NewIngredient {
+    return new NewIngredient(this.name, baseUnit, this.workspaceId)
   }
 
   isSameWorkspace(workspaceId: string): boolean {

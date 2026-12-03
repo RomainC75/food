@@ -5,7 +5,7 @@ import { useShallow } from "zustand/react/shallow";
 
 export const NoIngredientFound = "no ingredient found, create a new one"
 
-const IngredientList = () => {
+const IngredientListGARBAGE = () => {
     const { ingredients, loading, error } = useRecipeStore(
       useShallow((state) => ({
         ingredients: state.ingredients,
@@ -48,4 +48,4 @@ const IngredientList = () => {
   )
 }
 
-export default IngredientList
+export default IngredientListGARBAGE

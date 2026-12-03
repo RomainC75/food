@@ -19,6 +19,7 @@ import { IngredientPlain } from "@/modules/recipe/init/ingredient.init";
 import { OverviewSrv } from "./modules/auth/app/overviewSrv";
 import { Overviews } from "./modules/auth/domain/overviews";
 import { HttpOverviews } from "./modules/auth/infra/http-overviews";
+import { HttpIngredients } from "./modules/recipe/infra/http-ingredients";
 
 export type Dependencies = {
   uuidGen: Uuids;
@@ -34,10 +35,8 @@ export type Dependencies = {
 export const createAppDependencies = (): Dependencies => {
   const sessionEvents = new SessionEvents();
   const tokenStorage = new LocalStorageTokenStorage();
-  // Logging out in one tab logs out every tab
   tokenStorage.onRemovedInOtherTab(() => sessionEvents.emitSessionExpired());
 
-  // One shared client, so every module shares the same single-flight refresh
   const http = createHttpClient({
     tokenStorage,
     onSessionExpired: () => sessionEvents.emitSessionExpired(),
@@ -45,7 +44,8 @@ export const createAppDependencies = (): Dependencies => {
 
   const uuidGen = new InMemUuidGen();
   const authGateway = new HttpAuthGateway(http);
-  const ingredients = new InMemIngredients(uuidGen, []);
+  const httpIngredients = new HttpIngredients(http);
+
 
   const overviews = new HttpOverviews(http);
   const overviewSrv = new OverviewSrv(overviews);
@@ -55,8 +55,8 @@ export const createAppDependencies = (): Dependencies => {
     authGateway,
     authSrv: new AuthSrv(authGateway, tokenStorage, sessionEvents),
     workspaceSrv: new WorkspaceSrv(new HttpWorkspaces(http)),
-    ingredients,
-    ingredientSrv: new IngredientSrv(ingredients),
+    ingredients: httpIngredients,
+    ingredientSrv: new IngredientSrv(httpIngredients),
     overviews,
     overviewSrv
   };
@@ -115,6 +115,5 @@ export const createTestDependencies = (
     workspaceSrv: new WorkspaceSrv(workspaces),
     ingredients,
     ingredientSrv: new IngredientSrv(ingredients),
-
   };
 };

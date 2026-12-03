@@ -14,7 +14,7 @@ export interface RecipeState {
   error: string | null;
   overview: Overview | null;
 
-  fetchIngredients: () => Promise<void>;
+  fetchIngredients: (workspaceId: string) => Promise<void>;
   saveIngredient: ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => Promise<void>;
   getOverview: (workspace: Workspace) => Promise<void>;
 }
@@ -30,14 +30,14 @@ export const setRecipeStore = (
     error: null,
     overview: null,
 
-    fetchIngredients: async () => {
+    fetchIngredients: async (workspaceId: string) => {
       set({
         loading: true,
         error: null,
       });
 
       try {
-        const ingredients = await ingredientSrv.getList();
+        const ingredients = await ingredientSrv.getList(workspaceId);
         set({
           ingredients,
           loading: false,
@@ -52,11 +52,10 @@ export const setRecipeStore = (
       }
     },
 
-    saveIngredient: async ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => {
-      if(!workspace){
+    saveIngredient: async (newIngredient: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => {
+      if(!newIngredient.workspace){
         return
       }
-      const newIngredient = new NewIngredient(name, baseUnit, workspace.id)
       set({
         loading: true,
         error: null,

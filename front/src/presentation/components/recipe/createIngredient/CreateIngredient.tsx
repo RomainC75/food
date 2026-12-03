@@ -3,21 +3,31 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-
 import { Input } from "../../shadcn/input";
-import { Button } from "../../shadcn/button";
-import { CreateIngredientForm, createIngredientSchema } from "./create-ingredient";
+import { Button } from "@mui/material";
+import {
+  CreateIngredientForm,
+  createIngredientSchema,
+} from "./create-ingredient";
 import { useRecipeStore } from "@/presentation/state-manager/providers/recipeProvider";
 import { BaseUnit } from "@/modules/recipe/domain/baseUnit";
-
+import { useShallow } from "zustand/shallow";
+import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 
 export function CreateIngredientFormComponent() {
-      const saveIngredient = useRecipeStore(
-        (state) => state.saveIngredient
-      );
+  const { saveIngredient } = useRecipeStore(
+    useShallow((state) => ({
+      saveIngredient: state.saveIngredient,
+    })),
+  );
+  const { selectedWorkspace } = useAuthStore(
+    useShallow((state) => ({
+      selectedWorkspace: state.selectedWorkspace,
+    })),
+  );
+
   const form = useForm<CreateIngredientForm>({
     resolver: zodResolver(createIngredientSchema),
-
     defaultValues: {
       name: "",
       baseUnit: BaseUnit.Kg,
@@ -25,7 +35,11 @@ export function CreateIngredientFormComponent() {
   });
 
   const onSubmit = async (values: CreateIngredientForm) => {
-    saveIngredient(values)
+    if (!selectedWorkspace) {
+      return;
+    }
+    console.log("é- saveIngredients")
+    saveIngredient({ workspace: selectedWorkspace, ...values });
   };
 
   return (
@@ -49,7 +63,7 @@ export function CreateIngredientFormComponent() {
         </select>
       </div>
 
-      <Button type="submit">
+      <Button variant="contained" type="submit">
         Create ingredient
       </Button>
     </form>
