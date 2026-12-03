@@ -1,6 +1,7 @@
 package ctrl
 
 import (
+	dto_overview_res "food/internal/api/http/dtos/overview/res"
 	recipe_app "food/internal/modules/recipe/application"
 	platform_http "food/internal/platform/http"
 	json_utils "food/utils/json"
@@ -31,8 +32,8 @@ func (rctrl *OverviewCtrl) Get(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	res := recipe_app.GetOverviewRes{
-		RecicesQty:    counts.RecicesQty,
+	res := dto_overview_res.GetOverviewResDto{
+		RecipeQty:     counts.RecicesQty,
 		IngredientQty: counts.IngredientQty,
 	}
 
