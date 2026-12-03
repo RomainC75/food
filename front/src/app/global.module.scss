@@ -2,4 +2,8 @@ $dark-navy: #17243a;
 $primary-blue: #2563eb;
 $light-blue: #eff6ff;
 
-
+a:active,
+a:visited,
+a:focus {
+  color: inherit; 
+}

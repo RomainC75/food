@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-mono", jetbrainsMono.variable)}
       className={cn("h-full", "antialiased", robotoMono.variable, "font-mono")}
     >
-      <body className="h-full flex flex-col ">
+      <body className="AppLayout h-full flex flex-col ">
         <AppProviders>
           {children}
         </AppProviders>

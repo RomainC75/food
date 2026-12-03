@@ -1,7 +1,7 @@
 "use client";
 import ProtectedRoutesComp from "@/presentation/components/auth/ProtectedRoutes";
 import MenuBar from "@/presentation/components/menuBar/MenuBar";
-import "./layout.scss"
+import "./layout.scss";
 
 export default function MainLayout({
   children,
@@ -10,9 +10,11 @@ export default function MainLayout({
 }) {
   return (
     <ProtectedRoutesComp>
-      <div className="flex main-layout">
+      <div className="MainLayout flex main-layout">
         <MenuBar />
-        <main>{children}</main>
+        <main className="flex flex-1 w-full flex-col items-center justify-between py-4 px-6 bg-white dark:bg-black sm:items-start">
+          {children}
+        </main>
       </div>
     </ProtectedRoutesComp>
   );
