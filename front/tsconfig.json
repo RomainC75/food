@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@presentation/*":["./src/presentation/*"]
+      "@presentation/*":["./src/presentation/*"],
+      "@app/*": ["./src/app/*"]
     }
   },
   "include": [
