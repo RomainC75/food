@@ -4,6 +4,7 @@ import {
   SignedUpUser,
   SigninUser,
   SignupUser,
+  Workspace,
 } from "@/modules/auth/domain/user";
 import { AuthSrv } from "@/modules/auth/app/authSrv";
 import { WorkspaceSrv } from "@/modules/auth/app/workspaceSrv";
@@ -24,7 +25,6 @@ export type LoginError = "invalid_credentials" | "unverified" | "unknown";
 export interface AuthState {
   status: AuthStatus;
   connectedUser: ConnectedUserInfo | null;
-  /** Set when the session check failed for a reason other than an expired session (e.g. network). */
   sessionError: string | null;
 
   signedUpUser: SignedUpUser | null;
@@ -36,13 +36,14 @@ export interface AuthState {
 
   createWorkspacePending: boolean;
   createWorkspaceError: string | null;
+  selectedWorkspace: Workspace | null,
 
-  /** Idempotent: only the first call restores the session, later calls share its promise. */
   initialize: () => Promise<void>;
   signup: (user: SignupUser) => Promise<boolean>;
   login: (credentials: SigninUser) => Promise<boolean>;
   logout: () => void;
   createWorkspace: (name: string) => Promise<boolean>;
+  selectWorkspace: (id: string) => Promise<void>;
 }
 
 const errorMessage = (error: unknown) =>
@@ -58,12 +59,14 @@ export const setAuthStore = (
   authSrv: AuthSrv,
   workspaceSrv: WorkspaceSrv,
   connectedUser?: ConnectedUserInfo,
+  selectedWorkspace?: Workspace,
 ) => {
   let initializing: Promise<void> | null = null;
 
   const store = createStore<AuthState>()((set, get) => ({
     status: connectedUser ? "authenticated" : "unknown",
     connectedUser: connectedUser ?? null,
+    selectedWorkspace: selectedWorkspace ?? null,
     sessionError: null,
 
     signedUpUser: null,
@@ -88,8 +91,9 @@ export const setAuthStore = (
           if (get().status !== "checking") return;
           set(
             user
-              ? { status: "authenticated", connectedUser: user }
+              ? { status: "authenticated", connectedUser: user, selectedWorkspace: user.workspaces[0]?? null }
               : { status: "unauthenticated", connectedUser: null },
+            
           );
         } catch (error) {
           if (get().status !== "checking") return;
@@ -97,6 +101,7 @@ export const setAuthStore = (
             status: "unauthenticated",
             connectedUser: null,
             sessionError: errorMessage(error),
+            selectedWorkspace:  null,
           });
         }
       })();
@@ -135,6 +140,14 @@ export const setAuthStore = (
     logout: () => {
       authSrv.logout();
       set({ status: "unauthenticated", connectedUser: null });
+    },
+
+    selectWorkspace: async(id: string)=>{
+      const foundWp = get().connectedUser?.workspaces.find(w=>w.id===id)
+      console.log("é-> found Wp : ", foundWp)
+      set({
+        selectedWorkspace: foundWp
+      })
     },
 
     createWorkspace: async (name) => {

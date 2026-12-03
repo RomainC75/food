@@ -52,7 +52,6 @@ export class HttpAuthGateway implements AuthGateway {
   }
 
   async whoami(): Promise<ConnectedUserInfo> {
-    // A 401 here is handled by the HTTP client (refresh + replay, or SessionExpiredError)
     const { data } = await this.http.get<WhoAmIResDto>(`${AUTH_URL}/whoami`);
     return {
       id: data.id,

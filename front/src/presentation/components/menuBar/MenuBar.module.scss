@@ -1,6 +1,23 @@
+@use "@app/global.module.scss" as *;
 
 .menu_bar{
+    padding: 2rem 2rem;
     display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    height: 100%;
     width: 100%;
-    justify-content: space-between;
+    max-width: 300px;
+    background-color: $dark-navy;
+    color: $light-blue;
+    &.closed{
+        transition: all 2s;
+        position: absolute;
+        left: -22%;
+        &  .arrow {
+            rotate: 180deg;
+        }
+    }
+    
 }
+

@@ -6,6 +6,7 @@ import { useShallow } from "zustand/shallow";
 import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 import FullPageSpinner from "@/presentation/components/shared/FullPageSpinner";
 import { loginUrlFor } from "./redirect";
+import CreateWorkspace from "@/presentation/pages/workspace/create-workspace/CreateWorkspace";
 
 export { LOGIN_URL } from "./redirect";
 
@@ -17,10 +18,11 @@ type ProtectedRoutesCompProps = {
 const ProtectedRoutesComp = ({ children }: ProtectedRoutesCompProps) => {
   const router = useRouter();
   const pathname = usePathname();
-  const { status, initialize } = useAuthStore(
+  const { status, initialize, workspacesNb } = useAuthStore(
     useShallow((state) => ({
       status: state.status,
       initialize: state.initialize,
+      workspacesNb: state.connectedUser?.workspaces.length
     })),
   );
 
@@ -34,7 +36,11 @@ const ProtectedRoutesComp = ({ children }: ProtectedRoutesCompProps) => {
     }
   }, [status, pathname, router]);
 
-  if (status !== "authenticated") return <FullPageSpinner />;
+  if (status !== "authenticated") {
+    return <FullPageSpinner />
+  } else if (!workspacesNb) {
+    return <CreateWorkspace/>
+  }
   return <>{children}</>;
 };
 
