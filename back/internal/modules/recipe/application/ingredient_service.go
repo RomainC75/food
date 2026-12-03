@@ -93,3 +93,7 @@ func (is *IngredientSrv) DeleteById(ctx context.Context, cmd DeleteIngredientCmd
 	return is.ingredients.DeleteById(ctx, cmd.WorkspaceId, cmd.Id)
 
 }
+
+func (is *IngredientSrv) GetList(ctx context.Context, workspaceId uuid.UUID) ([]*recipe_dom.Ingredient, error) {
+	return is.ingredients.GetList(ctx, workspaceId)
+}

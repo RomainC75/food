@@ -3,6 +3,7 @@ package ctrl
 import (
 	"fmt"
 	dto_recipe_req "food/internal/api/http/dtos/recipe/req"
+	dto_recipe_res "food/internal/api/http/dtos/recipe/res"
 	req_extractor "food/internal/api/http/req-extractor"
 	recipe_app "food/internal/modules/recipe/application"
 	recipe_dom "food/internal/modules/recipe/domain"
@@ -57,6 +58,20 @@ func (ictrl *IngredientCtrl) CreateIncredient(w http.ResponseWriter, r *http.Req
 	}
 
 	json_utils.JsonResponse(w, found, http.StatusCreated)
+}
+
+func (ictrl *IngredientCtrl) GetList(w http.ResponseWriter, r *http.Request) {
+	workspaceId, ok := platform_http.GetWorkspaceIdFromContext(r.Context())
+	if !ok {
+		http.Error(w, "bad workspace", http.StatusBadRequest)
+		return
+	}
+	ingredientList, err := ictrl.ingredientSrv.GetList(r.Context(), workspaceId)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+	}
+
+	json_utils.JsonResponse(w, dto_recipe_res.ToIngredientDto(ingredientList), http.StatusCreated)
 }
 
 func (ictrl *IngredientCtrl) Delete(w http.ResponseWriter, r *http.Request) {

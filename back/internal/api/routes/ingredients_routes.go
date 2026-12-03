@@ -18,7 +18,7 @@ func ConnectIngredientRoutes(r chi.Router, ingredientSrv *recipe_app.IngredientS
 		r.Use(middw.WorkspaceMiddleware(authorizer))
 
 		r.Post("/", ingredientCtrl.CreateIncredient)
-		r.Get("/", ingredientCtrl.Search)
+		r.Get("/", ingredientCtrl.GetList)
 		r.Delete("/{ingredient-id}", ingredientCtrl.Delete)
 
 	})

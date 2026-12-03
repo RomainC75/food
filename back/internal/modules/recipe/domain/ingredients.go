@@ -25,4 +25,5 @@ type Ingredients interface {
 	Update(ctx context.Context, workspaceId uuid.UUID, ingredient *Ingredient) error
 	DeleteById(ctx context.Context, workspaceId uuid.UUID, id uuid.UUID) error
 	GetQuantity(ctx context.Context, workspaceId uuid.UUID) (uint, error)
+	GetList(ctx context.Context, workspaceId uuid.UUID) ([]*Ingredient, error)
 }
