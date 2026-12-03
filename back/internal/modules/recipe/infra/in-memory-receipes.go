@@ -82,6 +82,19 @@ func (imr *InMemRecipes) Update(ctx context.Context, r *recipe_dom.Recipe) error
 	// Inserts the current ingredient collection.
 }
 
+func (imr *InMemRecipes) GetQuantity(ctx context.Context, workspaceId uuid.UUID) (uint, error) {
+	var count uint
+	imr.m.Lock()
+	defer imr.m.Unlock()
+
+	for _, r := range imr.savedRecipes {
+		if r.WorkspaceId() == workspaceId {
+			count++
+		}
+	}
+	return count, nil
+}
+
 func (imr *InMemRecipes) Delete(ctx context.Context, workdspaceId uuid.UUID, id uuid.UUID) error {
 	imr.m.Lock()
 	defer imr.m.Unlock()

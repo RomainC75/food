@@ -18,4 +18,5 @@ type Recipes interface {
 	Create(ctx context.Context, r *Recipe) error
 	Update(ctx context.Context, r *Recipe) error
 	Delete(ctx context.Context, workdspaceId uuid.UUID, id uuid.UUID) error
+	GetQuantity(ctx context.Context, workspaceId uuid.UUID) (uint, error)
 }

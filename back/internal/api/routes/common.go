@@ -32,7 +32,7 @@ func ConnectRoutes() *chi.Mux {
 	workspaces := idaccess_infra.NewInMemWorkspaces()
 
 	inMemIngredients := recipe_infra.NewInMemoryIngredients()
-	inMemRepises := recipe_infra.NewInMemRecipes()
+	inMemRecipes := recipe_infra.NewInMemRecipes()
 
 	// ======= IdAccess services ======
 	userSrv := idaccess_app.NewUserSrv(
@@ -65,7 +65,12 @@ func ConnectRoutes() *chi.Mux {
 	recipeSrv := recipe_app.NewRecipeSrv(
 		uuidGen,
 		inMemIngredients,
-		inMemRepises,
+		inMemRecipes,
+	)
+
+	overviewSrv := recipe_app.NewOverviewSrv(
+		inMemIngredients,
+		inMemRecipes,
 	)
 
 	r := chi.NewRouter()
@@ -78,6 +83,7 @@ func ConnectRoutes() *chi.Mux {
 		ConnectIdAccessRoutes(r, userSrv, workspaceSrv)
 		ConnectIngredientRoutes(r, ingredientSrv, userSrv, workspaceSrv)
 		ConnectRecipeRoutes(r, recipeSrv, userSrv, workspaceSrv)
+		ConnectOverviewRoutes(r, userSrv, overviewSrv, workspaceSrv)
 	})
 
 	return r

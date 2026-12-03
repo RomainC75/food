@@ -24,4 +24,5 @@ type Ingredients interface {
 	Search(ctx context.Context, workspaceId uuid.UUID, f IngredientFilter) (*Ingredient, error)
 	Update(ctx context.Context, workspaceId uuid.UUID, ingredient *Ingredient) error
 	DeleteById(ctx context.Context, workspaceId uuid.UUID, id uuid.UUID) error
+	GetQuantity(ctx context.Context, workspaceId uuid.UUID) (uint, error)
 }

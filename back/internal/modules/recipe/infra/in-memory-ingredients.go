@@ -112,6 +112,19 @@ func (imi *InMemoryIngredients) DeleteById(ctx context.Context, workspaceId uuid
 	return nil
 }
 
+func (imr *InMemoryIngredients) GetQuantity(ctx context.Context, workspaceId uuid.UUID) (uint, error) {
+	var count uint
+	imr.m.Lock()
+	defer imr.m.Unlock()
+
+	for _, i := range imr.savedIngredients {
+		if i.WorkspaceId() == workspaceId {
+			count++
+		}
+	}
+	return count, nil
+}
+
 func (imi *InMemoryIngredients) getIngredientInWorkspace(workspaceId uuid.UUID, id uuid.UUID) (*recipe_dom.Ingredient, bool) {
 	found, ok := imi.savedIngredients[id]
 	if !ok {
