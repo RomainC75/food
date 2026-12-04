@@ -15,10 +15,10 @@ export default function MainLayout({
         <AppTheme>
         {/* <MenuBar /> */}
         <SideMenu/>
+        </AppTheme>
         <main className="flex flex-1 w-full flex-col items-center justify-between py-4 px-6 bg-white dark:bg-black sm:items-start">
           {children}
         </main>
-        </AppTheme>
       </div>
     </ProtectedRoutesComp>
   );

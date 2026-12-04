@@ -1,4 +1,5 @@
 import BasicModal from "@/presentation/components/ingredients/CreateIngredient.modal";
+import IngredientsGrid from "@/presentation/components/ingredients/IngredientsGrid";
 import IngredientsList from "@/presentation/components/ingredients/IngredientsList";
 import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 import { useRecipeStore } from "@/presentation/state-manager/providers/recipeProvider";
@@ -35,7 +36,8 @@ const IngredientsPage = () => {
         </Button>
         <BasicModal show={showModal} setShow={setShowModal} />
       </div>
-      <IngredientsList />
+      {/* <IngredientsList /> */}
+      <IngredientsGrid/>
     </div>
   );
 };

@@ -2,7 +2,6 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
 import { Button, Input } from "@mui/material";
 import {
   CreateIngredientForm,
@@ -37,7 +36,6 @@ export function CreateIngredientFormComponent() {
     if (!selectedWorkspace) {
       return;
     }
-    console.log("é- saveIngredients")
     saveIngredient({ workspace: selectedWorkspace, ...values });
   };
 
