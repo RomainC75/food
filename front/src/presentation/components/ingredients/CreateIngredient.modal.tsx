@@ -4,6 +4,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import { CreateIngredientFormComponent } from '../recipe/createIngredient/CreateIngredient';
+import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 
 type ModalProp = {
     show: boolean,
@@ -27,21 +28,25 @@ export default function BasicModal({show, setShow}: ModalProp) {
   const handleClose = () => setShow(false);
 
   return (
-    <div className='absolute'>
-      
-      <Modal
+    <Dialog
         open={show}
         onClose={handleClose}
-        aria-labelledby="modal-modal-title"
-        aria-describedby="modal-modal-description"
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        role="alertdialog"
       >
-        <Box sx={style}>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-            Create an Ingredient
-          </Typography>
+        <DialogTitle id="alert-dialog-title">
+          {"Create a new ingredient"}
+        </DialogTitle>
+        <DialogContent>
           <CreateIngredientFormComponent/>
-        </Box>
-      </Modal>
-    </div>
+        </DialogContent>
+        {/* <DialogActions>
+          <Button onClick={handleClose} autoFocus>
+            Disagree
+          </Button>
+          <Button onClick={handleClose}>Agree</Button>
+        </DialogActions> */}
+      </Dialog>
   );
 }

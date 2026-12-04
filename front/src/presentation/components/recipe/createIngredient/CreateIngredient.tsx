@@ -2,7 +2,16 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Input } from "@mui/material";
+import {
+  Box,
+  Button,
+  Input,
+  MenuItem,
+  Select,
+  Stack,
+  TextField,
+  InputLabel,
+} from "@mui/material";
 import {
   CreateIngredientForm,
   createIngredientSchema,
@@ -41,28 +50,63 @@ export function CreateIngredientFormComponent() {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
-      <div>
-        <label>Name</label>
-        <Input {...form.register("name")} />
-        {form.formState.errors.name && (
-          <p>{form.formState.errors.name.message}</p>
-        )}
-      </div>
+      <Stack
+        spacing={3}
+        sx={{
+          p: 2,
+          gap: 1,
+          alignItems: "center",
+          borderTop: "1px solid",
+          borderColor: "divider",
+        }}
+      >
+        <div>
+          <TextField {...form.register("name")} variant="filled" label="Name" />
+          {form.formState.errors.name && (
+            <p>{form.formState.errors.name.message}</p>
+          )}
+        </div>
 
-      <div>
-        <label>Unit</label>
-        <select {...form.register("baseUnit")}>
-          <option value="kg">Kilogram</option>
-          <option value="g">Gram</option>
-          <option value="l">Liter</option>
-          <option value="ml">Milliliter</option>
-          <option value="unit">Unit</option>
-        </select>
-      </div>
+        <Box
+          sx={{
+            overflow: "auto",
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <Stack direction="row" spacing={4}>
+            <InputLabel id={`base-unit`}>Unit</InputLabel>
+            <Select
+              labelId="base-unit"
+              id="base-unit"
+              // value={age}
+              label="base-unit"
+              // onChange={handleChange}
+              {...form.register("baseUnit")}
+            >
+              <MenuItem value="kg">Kilogram</MenuItem>
+              <MenuItem value="g">Gram</MenuItem>
+              <MenuItem value="l">Liter</MenuItem>
+              <MenuItem value="ml">Milliliter</MenuItem>
+            </Select>
+          </Stack>
+        </Box>
 
-      <Button variant="contained" type="submit">
-        Create ingredient
-      </Button>
+        <Box
+          sx={{
+            overflow: "auto",
+            height: "100%",
+            display: "flex",
+            margin: "1rem",
+            flexDirection: "column",
+          }}
+        >
+          <Button variant="contained" type="submit">
+            Create ingredient
+          </Button>
+        </Box>
+      </Stack>
     </form>
   );
 }
