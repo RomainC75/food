@@ -145,7 +145,6 @@ export const setAuthStore = (
     createWorkspace: async (name) => {
       set({ createWorkspacePending: true, createWorkspaceError: null });
       try {
-        console.log("--> auth store ", name)
         const workspace = await workspaceSrv.create(name);
         set((state) => ({
           createWorkspacePending: false,
@@ -153,6 +152,7 @@ export const setAuthStore = (
             ...state.connectedUser,
             workspaces: [...state.connectedUser.workspaces, workspace],
           },
+          selectedWorkspace: workspace,
         }));
         return true;
       } catch (error) {
