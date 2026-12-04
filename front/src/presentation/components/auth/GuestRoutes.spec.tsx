@@ -4,6 +4,7 @@ import Providers from "@/presentation/state-manager/providers";
 import { createTestDependencies } from "@/dependencies";
 import GuestRoutesComp from "./GuestRoutes";
 import { ConnectedUserInfo } from "@/modules/auth/domain/user";
+import { Urls } from "@/presentation/variables";
 
 const replaceMock = vi.fn();
 
@@ -40,7 +41,7 @@ describe("GuestRoutes component", () => {
   it("should send an authenticated user to the 'next' page", async () => {
     window.history.replaceState(null, "", "/auth/login?next=%2Fnew-workspace");
     Render(connectedUser);
-    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith("/new-workspace"));
+    await waitFor(() => expect(replaceMock).toHaveBeenCalledWith(Urls.newWorkspace));
   });
 
   it("should ignore an external 'next' url", async () => {

@@ -5,6 +5,7 @@ import Providers from "@/presentation/state-manager/providers";
 import { createTestDependencies, TestDependencies, TestDependenciesOptions } from "@/dependencies";
 import ProtectedRoutesComp, { LOGIN_URL } from "./ProtectedRoutes";
 import { ConnectedUserInfo } from "@/modules/auth/domain/user";
+import { Urls } from "@/presentation/variables";
 
 const replaceMock = vi.fn();
 let pathname = "/";
@@ -35,7 +36,7 @@ describe("ProtectedRoute component", () => {
   });
 
   it("should keep the current page in the login redirect", async () => {
-    pathname = "/new-workspace";
+    pathname = Urls.newWorkspace;
     Render();
     await waitFor(() =>
       expect(replaceMock).toHaveBeenCalledWith(`${LOGIN_URL}?next=%2Fnew-workspace`),
