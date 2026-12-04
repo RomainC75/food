@@ -16,7 +16,7 @@ import { useShallow } from "zustand/shallow";
 import { useRouter } from "next/navigation";
 import { Urls } from "@/presentation/variables";
 
-const CREATE_WORKSPACE = "create-workspace"
+const CREATE_WORKSPACE = "create-workspace";
 
 const Avatar = styled(MuiAvatar)(({ theme }) => ({
   width: 28,
@@ -33,28 +33,31 @@ const ListItemAvatar = styled(MuiListItemAvatar)({
 
 export default function SelectContent() {
   const router = useRouter();
-    const { selectedWorkspace, workspaces, selectWorkspace } = useAuthStore(
-      useShallow((state) => ({
-        selectedWorkspace: state.selectedWorkspace,
-        workspaces: state.connectedUser?.workspaces,
-        selectWorkspace: state.selectWorkspace,
-      })),
-    );
-  
+  const { selectedWorkspace, workspaces, selectWorkspace } = useAuthStore(
+    useShallow((state) => ({
+      selectedWorkspace: state.selectedWorkspace,
+      workspaces: state.connectedUser?.workspaces,
+      selectWorkspace: state.selectWorkspace,
+    })),
+  );
 
   const handleChange = (event: SelectChangeEvent) => {
-    if (event.target.value === CREATE_WORKSPACE){
+    if (event.target.value === CREATE_WORKSPACE) {
       router.push(Urls.newWorkspace);
-      return
+      return;
     }
     selectWorkspace(event.target.value as string);
   };
+
+  React.useEffect(() => {
+    console.log("-selected workspace", selectedWorkspace);
+  }, [selectedWorkspace]);
 
   return (
     <Select
       labelId="company-select"
       id="company-simple-select"
-      value={selectedWorkspace?.name}
+      value={selectedWorkspace.id}
       onChange={handleChange}
       displayEmpty
       inputProps={{ "aria-label": "Select company" }}
@@ -74,22 +77,21 @@ export default function SelectContent() {
       }}
     >
       <ListSubheader sx={{ pt: 0 }}>Available workspaces</ListSubheader>
-      {
-        workspaces && workspaces.map((w)=>(
+      {workspaces &&
+        workspaces.map((w) => (
           <MenuItem value={w.id} key={w.id}>
-        <ListItemAvatar>
-          <Avatar alt="Sitemark web">
-            <DevicesRoundedIcon sx={{ fontSize: "1rem" }} />
-          </Avatar>
-        </ListItemAvatar>
-        <ListItemText
-          primary={w.name}
-          // secondary="Web app"
-        />
-      </MenuItem>
-        ))
-      }
-      
+            <ListItemAvatar>
+              <Avatar alt="Sitemark web">
+                <DevicesRoundedIcon sx={{ fontSize: "1rem" }} />
+              </Avatar>
+            </ListItemAvatar>
+            <ListItemText
+              primary={w.name}
+              // secondary="Web app"
+            />
+          </MenuItem>
+        ))}
+
       <Divider sx={{ mx: -1 }} />
       <MenuItem value={CREATE_WORKSPACE}>
         <ListItemIcon>

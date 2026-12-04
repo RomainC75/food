@@ -137,7 +137,6 @@ export const setAuthStore = (
 
     selectWorkspace: async(id: string)=>{
       const foundWp = get().connectedUser?.workspaces.find(w=>w.id===id)
-      console.log("é-> found Wp : ", foundWp)
       set({
         selectedWorkspace: foundWp
       })
