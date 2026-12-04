@@ -57,7 +57,7 @@ export default function SelectContent() {
     <Select
       labelId="company-select"
       id="company-simple-select"
-      value={selectedWorkspace.id}
+      value={selectedWorkspace?.id}
       onChange={handleChange}
       displayEmpty
       inputProps={{ "aria-label": "Select company" }}

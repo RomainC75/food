@@ -17,15 +17,16 @@ export class HttpIngredients implements Ingredients {
           base_unit: newIngredient.baseUnit,
         },
       );
+      console.log("-> data : ", data)
       return new Ingredient(
         data.id,
         data.name,
-        data.baseUnit,
-        data.workspaceId,
+        data.base_unit,
+        data.workspace_id,
       );
     } catch (error) {
       throw new Error(
-        httpErrorMessage(error, "Could not create the workspace"),
+        httpErrorMessage(error, "Could not create the ingredient"),
       );
     }
   }
@@ -37,13 +38,13 @@ export class HttpIngredients implements Ingredients {
       );
       return data.map(
         (iDto) =>
-          new Ingredient(iDto.id, iDto.name, iDto.baseUnit, iDto.workspaceId),
+          new Ingredient(iDto.id, iDto.name, iDto.base_unit, iDto.workspace_id),
       );
     } catch (error) {
       throw new Error(
         httpErrorMessage(
           error,
-          `Could not get the ingredients in the workspace : ${workspaceId}`,
+          `Could not get this ingredients in workspace : ${workspaceId}`,
         ),
       );
     }
