@@ -3,8 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { Input } from "../../shadcn/input";
-import { Button } from "@mui/material";
+import { Button, Input } from "@mui/material";
 import {
   CreateIngredientForm,
   createIngredientSchema,

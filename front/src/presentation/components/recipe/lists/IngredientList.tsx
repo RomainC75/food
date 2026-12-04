@@ -13,13 +13,7 @@ const IngredientListGARBAGE = () => {
         error: state.error,
       }))
     );
-    const fetchRecipes = useRecipeStore(
-      (state) => state.fetchIngredients
-    );
   
-    useEffect(() => {
-      fetchRecipes();
-    }, [fetchRecipes]);
   
     if (loading) return <p>Loading recipes...</p>;
   
@@ -39,8 +33,8 @@ const IngredientListGARBAGE = () => {
         {ingredients.map((ing, index)=>
           <div key={index}>
             <div> id : {ing.Id}</div>
-            <div> name : {ing.Name}</div>
-            <div> unit : {ing.BaseUnit}</div>
+            <div> name : {ing.name}</div>
+            <div> unit : {ing.baseUnit}</div>
           </div>
         )}
       </div>
