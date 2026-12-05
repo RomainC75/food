@@ -54,7 +54,7 @@ func TestCreateIngredient(t *testing.T) {
 		td.CreateIngredient(workspaceUuid, ingredientSalt)
 		_, err := td.CreateIngredient(workspaceUuid, ingredientSalt)
 
-		assert.EqualError(t, err, ErrIngredientAlreadyExists)
+		assert.EqualError(t, err, ErrIngredientAlreadyExists.Error())
 	})
 }
 
