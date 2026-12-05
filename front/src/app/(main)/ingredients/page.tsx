@@ -1,7 +1,7 @@
 "use client";
 import IngredientsPage from "@/presentation/pages/ingredients/Ingredients.page";
 
-export default function Ingredients() {
+export default function IngredientsRouter() {
   return (
     <>
         <IngredientsPage />

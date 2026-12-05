@@ -1,7 +1,7 @@
 import CreateWorkspace from '@/presentation/pages/workspace/create-workspace/CreateWorkspace'
 import React from 'react'
 
-const page = () => {
+const NewWorkspaceRouter = () => {
   return (
     <>
         <CreateWorkspace/>
@@ -9,4 +9,4 @@ const page = () => {
   )
 }
 
-export default page
+export default NewWorkspaceRouter
