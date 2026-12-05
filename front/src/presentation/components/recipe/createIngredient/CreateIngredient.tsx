@@ -1,16 +1,16 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Box,
   Button,
-  Input,
   MenuItem,
   Select,
   Stack,
   TextField,
   InputLabel,
+  Alert
 } from "@mui/material";
 import {
   CreateIngredientForm,
@@ -22,9 +22,10 @@ import { useShallow } from "zustand/shallow";
 import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 
 export function CreateIngredientFormComponent() {
-  const { saveIngredient } = useRecipeStore(
+  const { saveIngredient, error } = useRecipeStore(
     useShallow((state) => ({
       saveIngredient: state.saveIngredient,
+      error: state.error,
     })),
   );
   const { selectedWorkspace } = useAuthStore(
@@ -45,7 +46,7 @@ export function CreateIngredientFormComponent() {
     if (!selectedWorkspace) {
       return;
     }
-    saveIngredient({ workspace: selectedWorkspace, ...values });
+    await saveIngredient({ workspace: selectedWorkspace, ...values });
   };
 
   return (
@@ -75,22 +76,29 @@ export function CreateIngredientFormComponent() {
             flexDirection: "column",
           }}
         >
-          <Stack direction="row" spacing={4}>
-            <InputLabel id={`base-unit`}>Unit</InputLabel>
-            <Select
-              labelId="base-unit"
-              id="base-unit"
-              // value={age}
-              label="base-unit"
-              // onChange={handleChange}
-              {...form.register("baseUnit")}
-            >
-              <MenuItem value="kg">Kilogram</MenuItem>
-              <MenuItem value="g">Gram</MenuItem>
-              <MenuItem value="l">Liter</MenuItem>
-              <MenuItem value="ml">Milliliter</MenuItem>
-            </Select>
-          </Stack>
+          <Controller
+            name="baseUnit"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <>
+                <Stack direction="row" spacing={4}>
+                  <InputLabel id="base-unit-label">Unit</InputLabel>
+                  <Select
+                    labelId="base-unit-label"
+                    id="base-unit"
+                    label="Unit"
+                    {...field}
+                  >
+                    <MenuItem value={BaseUnit.Kg}>Kilogram</MenuItem>
+                    <MenuItem value={BaseUnit.Gram}>Gram</MenuItem>
+                    <MenuItem value={BaseUnit.Liter}>Liter</MenuItem>
+                    <MenuItem value={BaseUnit.Ml}>Milliliter</MenuItem>
+                  </Select>
+                </Stack>
+                {fieldState.error && <p>{fieldState.error.message}</p>}
+              </>
+            )}
+          />
         </Box>
 
         <Box
@@ -106,6 +114,7 @@ export function CreateIngredientFormComponent() {
             Create ingredient
           </Button>
         </Box>
+        {error && <Alert severity="error">{error}</Alert>}
       </Stack>
     </form>
   );

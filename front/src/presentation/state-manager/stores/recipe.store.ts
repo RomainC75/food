@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import { Ingredient, NewIngredient } from "@/modules/recipe/domain/Ingredient";
+import { Ingredient } from "@/modules/recipe/domain/Ingredient";
 import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
 import { Recipe } from "@/modules/recipe/domain/recipe";
 import { OverviewSrv } from "@/modules/auth/app/overviewSrv";
