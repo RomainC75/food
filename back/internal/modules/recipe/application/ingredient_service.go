@@ -3,6 +3,7 @@ package recipe_app
 import (
 	"context"
 	"errors"
+	"fmt"
 	recipe_dom "food/internal/modules/recipe/domain"
 	shared_domain "food/internal/shared/domain"
 
@@ -11,7 +12,7 @@ import (
 
 var (
 	ErrCouldNotGetWorkspaceId  = "ingredient / could not get workdspaceId"
-	ErrIngredientAlreadyExists = "ingredient already exists"
+	ErrIngredientAlreadyExists = errors.New("ingredient already exists")
 )
 
 type CreateIngredientCmd struct {
@@ -56,7 +57,7 @@ func (is *IngredientSrv) Create(ctx context.Context, cmd CreateIngredientCmd) (*
 	}
 
 	if exists {
-		return nil, errors.New(ErrIngredientAlreadyExists)
+		return nil, fmt.Errorf("%w : %s", ErrIngredientAlreadyExists, cmd.Name)
 	}
 
 	uuid := is.uuidGen.Generate()
