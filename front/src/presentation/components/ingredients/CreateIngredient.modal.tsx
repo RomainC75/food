@@ -3,7 +3,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
-import { CreateIngredientFormComponent } from '../recipe/createIngredient/CreateIngredient';
+import { CreateIngredientFormComponent } from './createIngredient/CreateIngredient';
 import { Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
 
 type ModalProp = {
