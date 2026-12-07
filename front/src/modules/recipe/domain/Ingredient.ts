@@ -1,4 +1,5 @@
 import { BaseUnit } from "./baseUnit";
+import { Quantity } from "./quantity";
 
 export class NewIngredient {
   constructor(
@@ -51,5 +52,47 @@ export class Ingredient extends NewIngredient{
       name, baseUnit, workspaceId
     } = newIngredient.export()
     return new Ingredient(id, name, baseUnit, workspaceId);
+  }
+
+    export(){
+    return {
+      id: this.id,
+      name: this.name,
+      baseUnit: this.baseUnit,
+      workspaceId: this.workspaceId,
+    }
+  }
+}
+
+export class RecipeIngredient extends Ingredient{
+  private constructor(
+    id: string, 
+    name: string,
+    baseUnit: BaseUnit, 
+    workspaceId: string,
+    private quantity: Quantity,
+  ) {
+      super(id, name, baseUnit, workspaceId)
+
+  }
+
+  get Quantity(): Quantity{
+    return this.quantity;
+  }
+
+  get quantityAmount(): number{
+    return this.quantity.amount
+  }
+
+  public withQuantityAmount(amount: number): RecipeIngredient{
+    const newQuantity = Quantity.create(amount, this.baseUnit);
+    return new RecipeIngredient(this.Id, this.name, this.baseUnit, this.workspaceId, newQuantity);
+  }
+
+  static fromIngredient(ingredient: Ingredient, quantity: Quantity): RecipeIngredient{
+    const {
+      id, name, baseUnit, workspaceId
+    } = ingredient.export()
+    return new RecipeIngredient(id, name, baseUnit, workspaceId, quantity);
   }
 }

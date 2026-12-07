@@ -1,5 +1,4 @@
 import { Ingredient } from '@/modules/recipe/domain/Ingredient';
-import { useAuthStore } from '@/presentation/state-manager/providers/authProvider';
 import { useRecipeStore } from '@/presentation/state-manager/providers/recipeProvider';
 import Box from '@mui/material/Box';
 import type { GridColDef } from '@mui/x-data-grid';

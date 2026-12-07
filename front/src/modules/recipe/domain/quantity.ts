@@ -1,15 +1,15 @@
-import { BaseUnit } from "./BaseUnit";
+import { BaseUnit } from "./baseUnit";
 
 export class Quantity {
     static create(amount: number, unit: BaseUnit): Quantity{
-        if (amount <= 0){
-            throw new Error("Price cannot be negative");
+        if (amount < 0){
+            throw new Error("Quantity cannot be negative");
         }
         return new Quantity(amount, unit);
     }
 
     private constructor(
-        private amount: number, 
+        public amount: number, 
         private unit: BaseUnit
     ){}
 
@@ -29,4 +29,10 @@ export class Quantity {
         }
         return true
     }
+
+    static isValidAmount(amount: number): boolean{
+        return Number.isFinite(amount) && amount>=0
+    }
+
+
 }
