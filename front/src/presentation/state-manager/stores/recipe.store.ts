@@ -1,11 +1,12 @@
 import { createStore } from "zustand/vanilla";
-import { Ingredient } from "@/modules/recipe/domain/Ingredient";
+import { Ingredient, RecipeIngredient } from "@/modules/recipe/domain/Ingredient";
 import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
 import { Recipe } from "@/modules/recipe/domain/recipe";
 import { OverviewSrv } from "@/modules/auth/app/overviewSrv";
 import { Overview } from "@/modules/auth/domain/overviews";
 import { Workspace } from "@/modules/auth/domain/workspace";
 import { BaseUnit } from "@/modules/recipe/domain/baseUnit";
+import { RecipeSrv } from "@/modules/recipe/app/recipeSrv";
 
 export interface RecipeState {
   ingredients: Ingredient[];
@@ -17,10 +18,12 @@ export interface RecipeState {
   fetchIngredients: (workspaceId: string) => Promise<void>;
   saveIngredient: ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => Promise<void>;
   getOverview: (workspace: Workspace) => Promise<void>;
+  createRecipe:  (recipeName: string, ingredients: RecipeIngredient[], workspace: Workspace) => Promise<void>;
 }
 
 export const setRecipeStore = (
   ingredientSrv: IngredientSrv,
+  recipeSrv: RecipeSrv,
   overviewSrv: OverviewSrv,
 ) => {
   return createStore<RecipeState>()((set, get) => ({
@@ -83,6 +86,12 @@ export const setRecipeStore = (
         overview,
       })
     },
+
+    createRecipe:  async(recipeName: string, ingredients: RecipeIngredient[], workspace: Workspace) => {
+      console.log("-create recipe store")
+      const res = await recipeSrv.create(recipeName, ingredients, workspace)
+      console.log("->>> RECIPE CREATED ", res)
+    }
   }));
 };
 

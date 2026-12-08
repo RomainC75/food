@@ -18,7 +18,7 @@ export default function Providers({
       workspaceSrv={deps.workspaceSrv}
       connectedUser={connectedUser}
     >
-      <RecipeProvider ingredientSrv={deps.ingredientSrv} overviewSrv={deps.overviewSrv}>
+      <RecipeProvider ingredientSrv={deps.ingredientSrv} recipeSrv={deps.recipeSrv} overviewSrv={deps.overviewSrv}>
         {children}
       </RecipeProvider>
     </AuthProvider>

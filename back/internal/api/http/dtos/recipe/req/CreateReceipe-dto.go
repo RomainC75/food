@@ -12,7 +12,7 @@ type IngredientBasicInfoDto struct {
 	Unit recipe_dom.BaseUnit `json:"base_unit" validate:"required,oneof=piece l ml kg g"`
 }
 type RecipeBasicInfoDto struct {
-	Name        string                   `json:"name" validate:"required"`
+	Name        string                   `json:"name" validate:"required,gt=4"`
 	Ingredients []IngredientBasicInfoDto `json:"ingredients" validate:"required"`
 }
 

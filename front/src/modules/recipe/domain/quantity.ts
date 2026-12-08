@@ -9,8 +9,8 @@ export class Quantity {
     }
 
     private constructor(
-        public amount: number, 
-        private unit: BaseUnit
+        public readonly amount: number, 
+        public readonly unit: BaseUnit
     ){}
 
     isQuantityCompatible(other: Quantity): boolean{
@@ -34,5 +34,7 @@ export class Quantity {
         return Number.isFinite(amount) && amount>=0
     }
 
-
+    isPositive(): boolean{
+        return this.amount > 0
+    }
 }

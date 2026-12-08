@@ -20,11 +20,6 @@ export class NewIngredient {
     return this.workspaceId === workspaceId;
   }
 
-  isQtyValid(qty: { unit: BaseUnit }): boolean {
-    const family = Object.values(BaseUnit).find((units) => units === this.baseUnit);
-    return family ? family.includes(qty.unit) : true;
-  }
-
   export(){
     return {
       name: this.name,
@@ -87,6 +82,10 @@ export class RecipeIngredient extends Ingredient{
   public withQuantityAmount(amount: number): RecipeIngredient{
     const newQuantity = Quantity.create(amount, this.baseUnit);
     return new RecipeIngredient(this.Id, this.name, this.baseUnit, this.workspaceId, newQuantity);
+  }
+
+  isQuantityValidToCreateRecipe(): boolean{
+    return this.quantity.isPositive()
   }
 
   static fromIngredient(ingredient: Ingredient, quantity: Quantity): RecipeIngredient{
