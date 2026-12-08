@@ -1,16 +1,16 @@
-import { createStore } from "zustand/vanilla";
-import { Ingredient, RecipeIngredient } from "@/modules/recipe/domain/Ingredient";
-import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
-import { Recipe } from "@/modules/recipe/domain/recipe";
 import { OverviewSrv } from "@/modules/auth/app/overviewSrv";
 import { Overview } from "@/modules/auth/domain/overviews";
 import { Workspace } from "@/modules/auth/domain/workspace";
-import { BaseUnit } from "@/modules/recipe/domain/baseUnit";
+import { IngredientSrv } from "@/modules/recipe/app/ingredientSrv";
 import { RecipeSrv } from "@/modules/recipe/app/recipeSrv";
+import { BaseUnit } from "@/modules/recipe/domain/baseUnit";
+import { Ingredient, RecipeIngredient } from "@/modules/recipe/domain/Ingredient";
+import { RecipeListItem } from "@/modules/recipe/domain/recipe";
+import { createStore } from "zustand/vanilla";
 
 export interface RecipeState {
   ingredients: Ingredient[];
-  recipes: Recipe[];
+  recipes: RecipeListItem[];
   loading: boolean;
   error: string | null;
   overview: Overview | null;
@@ -19,6 +19,7 @@ export interface RecipeState {
   saveIngredient: ({name, baseUnit, workspace}: {name: string, baseUnit: BaseUnit, workspace: Workspace}) => Promise<void>;
   getOverview: (workspace: Workspace) => Promise<void>;
   createRecipe:  (recipeName: string, ingredients: RecipeIngredient[], workspace: Workspace) => Promise<void>;
+  fetchRecipes: (workspaceId: string) => Promise<void>;
 }
 
 export const setRecipeStore = (
@@ -43,6 +44,28 @@ export const setRecipeStore = (
         const ingredients = await ingredientSrv.getList(workspaceId);
         set({
           ingredients,
+          loading: false,
+        });
+      } catch (error) {
+        set({
+          loading: false,
+          error: error instanceof Error
+            ? error.message
+            : "Unknown error",
+        });
+      }
+    },
+
+    fetchRecipes: async (workspaceId: string) => {
+      set({
+        loading: true,
+        error: null,
+      });
+
+      try {
+        const recipes = await recipeSrv.getList(workspaceId);
+        set({
+          recipes,
           loading: false,
         });
       } catch (error) {

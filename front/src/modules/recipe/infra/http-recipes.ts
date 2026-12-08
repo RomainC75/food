@@ -2,9 +2,9 @@ import { RecipeIngredient } from "../domain/Ingredient";
 import { AxiosInstance } from "axios";
 import { httpErrorMessage } from "@/modules/auth/infra/http-client";
 import { Recipes } from "../domain/recipes";
-import { NewRecipe, Recipe } from "../domain/recipe";
+import { NewRecipe, Recipe, RecipeListItem } from "../domain/recipe";
 import { toNewRecipeIngredientDto } from "@/modules/dtos/req/ingredient";
-import { RecipeResDto } from "@/modules/dtos/res/recipes-res";
+import { RecipeBasicResDto, RecipeResDto } from "@/modules/dtos/res/recipes-res";
 
 const URL = "recipes";
 export class HttpRecipes implements Recipes {
@@ -30,10 +30,29 @@ export class HttpRecipes implements Recipes {
       );
     } catch (error) {
       throw new Error(
-        httpErrorMessage(error, "Could not create the ingredient"),
+        httpErrorMessage(error, "Could not create the recipe"),
       );
     }
   }
 
+  async getList(workspace: string): Promise<RecipeListItem[]> {
+    try {
+      const { data } = await this.http.get<RecipeBasicResDto[]>(
+        `/workspace/${workspace}/${URL}`
+      );
+      console.log("-> httpRecipes : data : ", data)
+      
+      return data.map(rbResDto =>({
+        id: rbResDto.id,
+        workspaceId: rbResDto.workspace_id,
+        name: rbResDto.name
+      })) as RecipeListItem[];
+      
+    } catch (error) {
+      throw new Error(
+        httpErrorMessage(error, "Could not get the recipe list"),
+      );
+    }
+  }
 
 }

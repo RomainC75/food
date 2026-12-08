@@ -1,10 +1,13 @@
 import { BaseUnit, Unit } from "@/modules/recipe/domain/baseUnit";
 
-export type RecipeResDto = {
+export type RecipeBasicResDto = {
     id: string;
     name: string;
-    ingredients: RecipeIngredientResDto[];
     workspace_id: string;
+}
+
+export type RecipeResDto = RecipeBasicResDto & {
+    ingredients: RecipeIngredientResDto[];
 }
 
 export type RecipeIngredientResDto = {

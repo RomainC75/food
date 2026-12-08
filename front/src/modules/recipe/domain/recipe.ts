@@ -1,4 +1,10 @@
-import { Ingredient, RecipeIngredient } from "./Ingredient";
+import { RecipeIngredient } from "./Ingredient";
+
+export type RecipeListItem ={
+    id: string;
+    workspaceId: string;
+    name: string;
+}
 
 export class NewRecipe {
   constructor(public readonly workspaceId: string, public readonly name: string, public readonly ingredients: RecipeIngredient[]){

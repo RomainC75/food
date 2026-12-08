@@ -1,9 +1,7 @@
 import { Workspace } from "@/modules/auth/domain/workspace";
-import { BaseUnit } from "../domain/baseUnit";
-import { Ingredient, NewIngredient, RecipeIngredient } from "../domain/Ingredient";
-import { Ingredients } from "../domain/ingredients";
+import { RecipeIngredient } from "../domain/Ingredient";
+import { NewRecipe, Recipe, RecipeListItem } from "../domain/recipe";
 import { Recipes } from "../domain/recipes";
-import { NewRecipe, Recipe } from "../domain/recipe";
 
 export class RecipeSrv {
     constructor(private recipes: Recipes){}
@@ -13,4 +11,7 @@ export class RecipeSrv {
         return this.recipes.create(newRecipe)
     }
 
+    getList(workspaceId: string): Promise<RecipeListItem[]>{
+        return this.recipes.getList(workspaceId)
+    }
 }
