@@ -100,16 +100,29 @@ func (r *Recipe) Clone() *Recipe {
 	}
 }
 
+// ----- SNAPSHOT ------
+
+type RecipeSnapshot struct {
+	ID          uuid.UUID          `json:"id"`
+	Name        string             `json:"name"`
+	Ingredients []RecipeIngredient `json:"ingredients"`
+	WorkspaceId uuid.UUID          `json:"workspace_id"`
+}
+
 func (r *Recipe) MarshalJSON() ([]byte, error) {
-	return json.Marshal(struct {
-		ID          uuid.UUID          `json:"id"`
-		Name        string             `json:"name"`
-		Ingredients []RecipeIngredient `json:"ingredients"`
-		WorkspaceId uuid.UUID          `json:"workspace_id"`
-	}{
+	return json.Marshal(RecipeSnapshot{
 		ID:          r.id,
 		Name:        r.name,
 		Ingredients: r.ingredients,
 		WorkspaceId: r.workspaceId,
 	})
+}
+
+func (r *Recipe) ToSnapshot() RecipeSnapshot {
+	return RecipeSnapshot{
+		ID:          r.id,
+		Name:        r.name,
+		Ingredients: r.ingredients,
+		WorkspaceId: r.workspaceId,
+	}
 }

@@ -61,6 +61,18 @@ func (imr *InMemRecipes) GetByName(ctx context.Context, workspaceId uuid.UUID, n
 	return nil, fmt.Errorf("could not get recipe by name %s : %w", name, recipe_dom.ErrRecipeNotFound)
 }
 
+func (imr *InMemRecipes) GetList(ctx context.Context, workspaceId uuid.UUID) ([]*recipe_dom.Recipe, error) {
+	rcps := make([]*recipe_dom.Recipe, 0, 10)
+	imr.m.Lock()
+	defer imr.m.Unlock()
+	for _, r := range imr.savedRecipes {
+		if r.WorkspaceId() == workspaceId {
+			rcps = append(rcps, r.Clone())
+		}
+	}
+	return rcps, nil
+}
+
 func (imr *InMemRecipes) Update(ctx context.Context, r *recipe_dom.Recipe) error {
 	if imr.expectedErrors.UpdateError {
 		return fmt.Errorf("update ingredient %s : %w", r.Id().String(), recipe_dom.ErrCouldNotUpdateRecipe)

@@ -17,6 +17,7 @@ func ConnectRecipeRoutes(r chi.Router, recipeSrv *recipe_app.RecipeSrv, userSrv 
 		r.Use(userCtrl.Verify)
 		r.Use(middw.WorkspaceMiddleware(authorizer))
 
+		r.Get("/", recipeCtrl.GetList)
 		r.Post("/", recipeCtrl.Create)
 		r.Put("/", recipeCtrl.Update)
 		// r.Get("/", recipeCtrl.Search)

@@ -11,3 +11,5 @@ const (
 	Kilo BaseUnit = "kg"
 	Gram BaseUnit = "g"
 )
+
+type Unit BaseUnit

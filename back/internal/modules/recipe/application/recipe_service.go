@@ -90,6 +90,10 @@ func NewRecipeSrv(uuidGen shared_domain.Uuids, i recipe_dom.Ingredients, r recip
 	}
 }
 
+func (rSrv *RecipeSrv) GetList(ctx context.Context, workspaceId uuid.UUID) ([]*recipe_dom.Recipe, error) {
+	return rSrv.recipes.GetList(ctx, workspaceId)
+}
+
 func (rSrv *RecipeSrv) Create(ctx context.Context, cmd CreateRecipeCmd) (*recipe_dom.Recipe, error) {
 	_, err := rSrv.recipes.GetByName(ctx, cmd.WorkspaceId, cmd.Name)
 

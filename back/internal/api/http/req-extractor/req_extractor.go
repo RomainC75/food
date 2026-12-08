@@ -2,11 +2,16 @@ package req_extractor
 
 import (
 	"encoding/json"
+	"errors"
 	api_validator "food/internal/api/validator"
 	platform_http "food/internal/platform/http"
 	"net/http"
 
 	"github.com/google/uuid"
+)
+
+var (
+	ErrUnableToExtractTheWorspace = errors.New("unable to extract the workspaceId")
 )
 
 type ExtractedWorkspaceRequestInfo[o any] struct {
@@ -37,7 +42,7 @@ func WorkspaceRequestExtractor[o any](r *http.Request) (ExtractedWorkspaceReques
 
 	workspaceId, ok := platform_http.GetWorkspaceIdFromContext(r.Context())
 	if !ok {
-		return ExtractedWorkspaceRequestInfo[o]{}, http.StatusBadRequest, err
+		return ExtractedWorkspaceRequestInfo[o]{}, http.StatusBadRequest, ErrUnableToExtractTheWorspace
 	}
 	return ExtractedWorkspaceRequestInfo[o]{
 		WorkspaceId: workspaceId,

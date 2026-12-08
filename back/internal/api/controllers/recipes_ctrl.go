@@ -2,9 +2,11 @@ package ctrl
 
 import (
 	dto_recipe_req "food/internal/api/http/dtos/recipe/req"
+	dto_recipe_res "food/internal/api/http/dtos/recipe/res"
 	"food/internal/api/http/mappers"
 	req_extractor "food/internal/api/http/req-extractor"
 	recipe_app "food/internal/modules/recipe/application"
+	platform_http "food/internal/platform/http"
 	json_utils "food/utils/json"
 	"net/http"
 )
@@ -17,6 +19,21 @@ func NewRecipeCtrl(recipeSrv *recipe_app.RecipeSrv) *RecipeCtrl {
 	return &RecipeCtrl{
 		recipeSrv: recipeSrv,
 	}
+}
+
+func (rctrl *RecipeCtrl) GetList(w http.ResponseWriter, r *http.Request) {
+	workspaceId, ok := platform_http.GetWorkspaceIdFromContext(r.Context())
+	if !ok {
+		http.Error(w, req_extractor.ErrUnableToExtractTheWorspace.Error(), http.StatusBadRequest)
+		return
+	}
+	recipeList, err := rctrl.recipeSrv.GetList(r.Context(), workspaceId)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+
+	json_utils.JsonResponse(w, dto_recipe_res.ToRecipeListDtoRes(recipeList), http.StatusCreated)
 }
 
 func (rctrl *RecipeCtrl) Create(w http.ResponseWriter, r *http.Request) {
