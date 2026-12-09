@@ -1,11 +1,11 @@
+import { CreateIngredientFormComponent } from "@/presentation/components/ingredients/createIngredient/CreateIngredient";
 import IngredientsGrid from "@/presentation/components/ingredients/IngredientsGrid";
+import { BasicModal } from "@/presentation/components/modals/Modal";
 import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 import { useRecipeStore } from "@/presentation/state-manager/providers/recipeProvider";
 import { Button } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
-import { CreateIngredientFormComponent } from "@/presentation/components/ingredients/createIngredient/CreateIngredient";
-import {BasicModal} from "@/presentation/components/modals/Modal";
 
 const IngredientsPage = () => {
   const [showModal, setShowModal] = useState<boolean>(false);

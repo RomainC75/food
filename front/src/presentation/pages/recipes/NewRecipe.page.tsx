@@ -2,8 +2,11 @@ import {
   Ingredient,
   RecipeIngredient,
 } from "@/modules/recipe/domain/Ingredient";
+import { Quantity } from "@/modules/recipe/domain/quantity";
+import NewIngredientGrid from "@/presentation/components/recipes/NewRecipeDataGrid";
 import { useAuthStore } from "@/presentation/state-manager/providers/authProvider";
 import { useRecipeStore } from "@/presentation/state-manager/providers/recipeProvider";
+import DeleteIcon from "@mui/icons-material/Delete";
 import {
   Alert,
   Autocomplete,
@@ -15,10 +18,6 @@ import {
 import type { GridRowId, GridRowSelectionModel } from "@mui/x-data-grid";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
-import { Quantity } from "@/modules/recipe/domain/quantity";
-import DeleteIcon from "@mui/icons-material/Delete";
-import NewIngredientGrid from "@/presentation/components/recipes/NewIngredientDataGrid";
-import { Workspace } from "@/modules/auth/domain/workspace";
 
 const NewRecipePage = () => {
   const [ingredient, setIngredient] = useState<Ingredient | null>(null);

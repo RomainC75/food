@@ -34,17 +34,17 @@ const columns: GridColDef<RecipeIngredient>[] = [
   },
 ];
 
-type NewIngredientGridProp = {
+type NewRecipeGridProp = {
   newRecipeIngredients: RecipeIngredient[];
   onSelectChange: (model: GridRowSelectionModel) => void;
   onRowUpdate: (updated: RecipeIngredient) => void;
 };
 
-export default function NewIngredientGrid({
+export default function NewRecipeGrid({
   newRecipeIngredients,
   onSelectChange,
   onRowUpdate,
-}: NewIngredientGridProp) {
+}: NewRecipeGridProp) {
   const [editError, setEditError] = useState<string | null>(null);
   return (
     <Box sx={{ height: 400, width: "100%" }}>

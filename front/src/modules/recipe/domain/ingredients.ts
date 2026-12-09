@@ -1,4 +1,4 @@
-import { Ingredient, NewIngredient } from "./Ingredient"
+import { Ingredient, NewIngredient } from "./Ingredient";
 
 export interface Ingredients {
     create(ingredient: NewIngredient): Promise<Ingredient>;
@@ -6,5 +6,4 @@ export interface Ingredients {
     // update(ingredient: Ingredient): Promise<Ingredient>;
     // delete(workspace: string, id: string): Promise<void>;
 }
-
 
