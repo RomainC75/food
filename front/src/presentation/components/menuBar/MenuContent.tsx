@@ -1,19 +1,20 @@
+import { Urls } from "@/presentation/variables";
+import BlenderIcon from "@mui/icons-material/Blender";
+import EggIcon from "@mui/icons-material/Egg";
+import HelpRoundedIcon from "@mui/icons-material/HelpRounded";
+import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
+import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
+import MenuBookIcon from "@mui/icons-material/MenuBook";
+import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Stack from "@mui/material/Stack";
-import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
-import EggIcon from "@mui/icons-material/Egg";
-import BlenderIcon from "@mui/icons-material/Blender";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
-import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
-import HelpRoundedIcon from "@mui/icons-material/HelpRounded";
-import { JSX } from "react/jsx-runtime";
-import { Urls } from "@/presentation/variables";
 import Link from "next/link";
+import { useState } from "react";
+import { JSX } from "react/jsx-runtime";
 
 type MenuEntry = {
   text: string;
@@ -35,13 +36,14 @@ const secondaryListItems: MenuEntry[] = [
 ];
 
 export default function MenuContent() {
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
   return (
     <Stack sx={{ flexGrow: 1, p: 1, justifyContent: "space-between" }}>
       <List dense>
         {mainListItems.map((item, index) => (
           <ListItem key={index} disablePadding sx={{ display: "block" }}>
-            <Link href={item.url}>
-              <ListItemButton selected={index === 0}>
+            <Link href={item.url} onClick={()=>setSelectedIndex(index)}>
+              <ListItemButton selected={index === selectedIndex}>
                 <ListItemIcon>{item.icon}</ListItemIcon>
                 <ListItemText primary={item.text} />
               </ListItemButton>
