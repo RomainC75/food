@@ -58,6 +58,7 @@ func ConnectRoutes() *chi.Mux {
 
 	// ======= Recipe services ======
 	ingredientSrv := recipe_app.NewIngredientSrv(
+		timeDate,
 		uuidGen,
 		inMemIngredients,
 	)
