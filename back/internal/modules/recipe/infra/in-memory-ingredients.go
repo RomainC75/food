@@ -118,7 +118,7 @@ func (imr *InMemoryIngredients) GetList(ctx context.Context, workspaceId uuid.UU
 	defer imr.m.Unlock()
 	for _, i := range imr.savedIngredients {
 		if i.IsSameWorkspace(workspaceId) {
-			res = append(res, i)
+			res = append(res, i.Clone())
 		}
 	}
 	return res, nil

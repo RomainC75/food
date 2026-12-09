@@ -2,16 +2,20 @@ package recipe_app
 
 import (
 	recipe_dom "food/internal/modules/recipe/domain"
+	"time"
 
 	"github.com/google/uuid"
 )
 
 // IDs are immutable, so sharing them is safe.
 var (
-	saltID        = uuid.MustParse("55d03b43-82cb-46bd-8645-fa66e88bb996")
-	pastaID       = uuid.MustParse("90cc7659-912a-460a-bf9e-fb04c1f9c08c")
-	tomatoSauceID = uuid.MustParse("ab618a4c-e2c7-4e34-ad1f-4fe88d2e98f9")
-	recipeID      = uuid.MustParse("d9578476-6f71-498b-9e49-c90bab2f6004")
+	saltID          = uuid.MustParse("55d03b43-82cb-46bd-8645-fa66e88bb996")
+	saltCreatedAT   = time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC)
+	pastaID         = uuid.MustParse("90cc7659-912a-460a-bf9e-fb04c1f9c08c")
+	pastaCreatedAT  = time.Date(2026, 12, 9, 12, 0, 1, 0, time.UTC)
+	tomatoSauceID   = uuid.MustParse("ab618a4c-e2c7-4e34-ad1f-4fe88d2e98f9")
+	tomatoCreatedAT = time.Date(2026, 12, 9, 12, 0, 2, 0, time.UTC)
+	recipeID        = uuid.MustParse("d9578476-6f71-498b-9e49-c90bab2f6004")
 
 	workspaceID = uuid.MustParse("b1b9f832-b233-48db-8738-fb1908ba7a91")
 )
@@ -23,13 +27,13 @@ const (
 
 // Ingredients are pointers (mutable), so every test gets its own copy.
 func saltIngredient() *recipe_dom.Ingredient {
-	return recipe_dom.NewIngredient(saltID, "salt", recipe_dom.Gram, workspaceID)
+	return recipe_dom.NewIngredient(saltID, "salt", recipe_dom.Gram, workspaceID, saltCreatedAT)
 }
 func pastaIngredient() *recipe_dom.Ingredient {
-	return recipe_dom.NewIngredient(pastaID, "pasta", recipe_dom.Kilo, workspaceID)
+	return recipe_dom.NewIngredient(pastaID, "pasta", recipe_dom.Kilo, workspaceID, pastaCreatedAT)
 }
 func tomatoSauceIngredient() *recipe_dom.Ingredient {
-	return recipe_dom.NewIngredient(tomatoSauceID, "tomato sauce", recipe_dom.Kilo, workspaceID)
+	return recipe_dom.NewIngredient(tomatoSauceID, "tomato sauce", recipe_dom.Kilo, workspaceID, tomatoCreatedAT)
 }
 
 func allIngredients() []*recipe_dom.Ingredient {

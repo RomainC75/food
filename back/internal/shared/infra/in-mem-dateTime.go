@@ -1,22 +1,37 @@
 package shared_infra
 
-import "time"
+import (
+	"time"
+)
 
 type InMemDateTime struct {
-	now time.Time
+	nows []time.Time
 }
 
 func NewInMemDateTime() *InMemDateTime {
 	return &InMemDateTime{
-		now: time.Now(),
+		nows: make([]time.Time, 0, 10),
 	}
 }
 
 func (imdt *InMemDateTime) Now() time.Time {
-	return imdt.now
+	if len(imdt.nows) == 0 {
+		return time.Time{}
+	}
+	now := imdt.nows[0]
+	imdt.nows = imdt.nows[1:]
+	return now
 }
 
 func (imdt *InMemDateTime) SetNow(now time.Time) *InMemDateTime {
-	imdt.now = now
+	imdt.nows = append(imdt.nows, now)
+	return imdt
+}
+
+func (imdt *InMemDateTime) SetNows(nows []time.Time) *InMemDateTime {
+	if len(nows) > 10 {
+		imdt.nows = make([]time.Time, 0, len(nows))
+	}
+	imdt.nows = append(imdt.nows, nows...)
 	return imdt
 }

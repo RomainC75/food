@@ -7,6 +7,7 @@ import (
 	shared_infra "food/internal/shared/infra"
 	"food/utils/displayer"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
@@ -16,6 +17,7 @@ import (
 type TestDriver struct {
 	t                *testing.T
 	ctx              context.Context
+	inMemTimeGen     *shared_infra.InMemDateTime
 	inMemUuidGen     *shared_infra.InMemUuidGen
 	inMemIngredients *recipe_infra.InMemoryIngredients
 	inMemRecipes     *recipe_infra.InMemRecipes
@@ -24,15 +26,17 @@ type TestDriver struct {
 }
 
 func NewTestDriver(t *testing.T) *TestDriver {
+	inMemTimeGen := shared_infra.NewInMemDateTime()
 	inMemUuidGen := shared_infra.NewInMemUuidGen()
 	inMemIngredients := recipe_infra.NewInMemoryIngredients()
 	inMemRecipes := recipe_infra.NewInMemRecipes()
-	ingredientSrv := NewIngredientSrv(inMemUuidGen, inMemIngredients)
+	ingredientSrv := NewIngredientSrv(inMemTimeGen, inMemUuidGen, inMemIngredients)
 	recipeSrv := NewRecipeSrv(inMemUuidGen, inMemIngredients, inMemRecipes)
 
 	return &TestDriver{
 		t:                t,
 		ctx:              context.Background(),
+		inMemTimeGen:     inMemTimeGen,
 		inMemUuidGen:     inMemUuidGen,
 		inMemIngredients: inMemIngredients,
 		inMemRecipes:     inMemRecipes,
@@ -48,6 +52,11 @@ func (td *TestDriver) SetNextUuid(id uuid.UUID) *TestDriver {
 
 func (td *TestDriver) SetNextUuids(ids ...uuid.UUID) *TestDriver {
 	td.inMemUuidGen.SetMultipleUuids(ids)
+	return td
+}
+
+func (td *TestDriver) SetNextNows(nows ...time.Time) *TestDriver {
+	td.inMemTimeGen.SetNows(nows)
 	return td
 }
 

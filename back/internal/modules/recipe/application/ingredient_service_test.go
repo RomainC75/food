@@ -3,19 +3,23 @@ package recipe_app
 import (
 	recipe_dom "food/internal/modules/recipe/domain"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 
 var (
-	saltUuid     = uuid.MustParse("4d35f8d4-16d2-4d95-b974-fe84fd7ca601")
-	saltName     = "salt"
-	saltBaseUnit = recipe_dom.Gram
+	updateNow     = time.Date(2026, 12, 9, 13, 0, 0, 0, time.UTC)
+	saltUuid      = uuid.MustParse("4d35f8d4-16d2-4d95-b974-fe84fd7ca601")
+	saltName      = "salt"
+	saltBaseUnit  = recipe_dom.Gram
+	saltCreatedAt = time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC)
 
-	tomatoUuid     = uuid.MustParse("ad3635f2-d87c-4f7c-83a6-9b8846eaaba2")
-	tomatoName     = "tomato"
-	tomatoBaseUnit = recipe_dom.Piece
+	tomatoUuid      = uuid.MustParse("ad3635f2-d87c-4f7c-83a6-9b8846eaaba2")
+	tomatoName      = "tomato"
+	tomatoBaseUnit  = recipe_dom.Piece
+	tomatoCreatedAt = time.Date(2026, 12, 9, 12, 0, 1, 0, time.UTC)
 
 	ingredientSalt = CreateIngredientCmd{
 		Name:        saltName,
@@ -32,13 +36,12 @@ var (
 	userUuid      = uuid.MustParse("89a9525a-0e49-4e1b-9990-a5042ca19c00")
 	workspaceUuid = uuid.MustParse("b1b9f832-b233-48db-8738-fb1908ba7a91")
 
-	expectedSavedIngredient = recipe_dom.NewIngredient(saltUuid, saltName, recipe_dom.BaseUnit(saltBaseUnit), workspaceUuid)
+	expectedSavedIngredient = recipe_dom.NewIngredient(saltUuid, saltName, recipe_dom.BaseUnit(saltBaseUnit), workspaceUuid, saltCreatedAt)
 )
 
 func TestCreateIngredient(t *testing.T) {
 	t.Run("should create a ingredient", func(t *testing.T) {
-		td := NewTestDriver(t)
-		td.SetNextUuid(saltUuid)
+		td := NewTestDriver(t).SetNextUuid(saltUuid).SetNextNows(saltCreatedAt)
 		createdIngredient, err := td.CreateIngredient(workspaceUuid, ingredientSalt)
 
 		assert.Nil(t, err)
@@ -54,7 +57,8 @@ func TestCreateIngredient(t *testing.T) {
 		td.CreateIngredient(workspaceUuid, ingredientSalt)
 		_, err := td.CreateIngredient(workspaceUuid, ingredientSalt)
 
-		assert.EqualError(t, err, ErrIngredientAlreadyExists.Error())
+		assert.Contains(t, err.Error(), ErrIngredientAlreadyExists.Error())
+		assert.Contains(t, err.Error(), saltName)
 	})
 }
 
@@ -75,7 +79,7 @@ func TestGetIngredientById(t *testing.T) {
 	})
 	t.Run("should get the ingredient ", func(t *testing.T) {
 		td := NewTestDriver(t)
-		td.SetNextUuids(saltUuid, tomatoUuid)
+		td.SetNextUuids(saltUuid, tomatoUuid).SetNextNows(saltCreatedAT, tomatoCreatedAT)
 		createdIngredient, _ := td.CreateIngredient(workspaceUuid, ingredientSalt)
 		td.CreateIngredient(workspaceUuid, ingredientTomato)
 
@@ -85,7 +89,7 @@ func TestGetIngredientById(t *testing.T) {
 		}
 		found, err := td.GetIngredientById(workspaceUuid, getIngredientByIdCmd)
 
-		expectedIngredient := recipe_dom.NewIngredient(saltUuid, ingredientSalt.Name, ingredientSalt.BaseUnit, workspaceUuid)
+		expectedIngredient := recipe_dom.NewIngredient(saltUuid, ingredientSalt.Name, ingredientSalt.BaseUnit, workspaceUuid, saltCreatedAt)
 		assert.Nil(t, err)
 		assert.Equal(t, td.SavedIngredients()[createdIngredient.Id()], found)
 
@@ -119,7 +123,7 @@ func TestUpdateIngredient(t *testing.T) {
 
 	t.Run("cannot get the ingredient", func(t *testing.T) {
 		workspaceId := falseIdingredientCmd.WorkspaceId
-		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(saltUuid, saltName, saltBaseUnit, workspaceId))
+		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(saltUuid, saltName, saltBaseUnit, workspaceId, saltCreatedAt))
 		td.GivenIngredientRepoErrors(true, false)
 
 		_, err := td.UpdateIngredient(workspaceId, falseIdingredientCmd)
@@ -131,7 +135,7 @@ func TestUpdateIngredient(t *testing.T) {
 
 	t.Run("should not update ingredient", func(t *testing.T) {
 		workspaceId := falseIdingredientCmd.WorkspaceId
-		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(saltUuid, saltName, saltBaseUnit, workspaceId))
+		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(saltUuid, saltName, saltBaseUnit, workspaceId, saltCreatedAt))
 		td.GivenIngredientRepoErrors(false, true)
 
 		_, err := td.UpdateIngredient(workspaceId, falseIdingredientCmd)
@@ -142,12 +146,13 @@ func TestUpdateIngredient(t *testing.T) {
 	t.Run("should update ingredient", func(t *testing.T) {
 		workspaceId := falseIdingredientCmd.WorkspaceId
 		ingId := falseIdingredientCmd.Id
-		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(ingId, saltName, saltBaseUnit, workspaceId))
+		td := NewTestDriver(t).GivenIngredients(recipe_dom.NewIngredient(ingId, saltName, saltBaseUnit, workspaceId, saltCreatedAt)).SetNextNows(updateNow)
 
 		td.GivenIngredientRepoErrors(false, false)
 
 		updatedIngredient, err := td.UpdateIngredient(workspaceId, falseIdingredientCmd)
-		expectedIngredient := recipe_dom.NewIngredient(ingId, tomatoName, tomatoBaseUnit, workspaceId)
+		expectedIngredient := recipe_dom.NewIngredient(ingId, tomatoName, tomatoBaseUnit, workspaceId, saltCreatedAt)
+		expectedIngredient.SetUpdatedAt(updateNow)
 
 		assert.Nil(t, err)
 		assert.Equal(t, expectedIngredient, updatedIngredient)
